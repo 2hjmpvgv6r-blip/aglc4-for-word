@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGLC4 for Word</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font:14px/1.35 "Segoe UI",Calibri,Arial,sans-serif;color:#1A1A1A;background:#fff;-webkit-font-smoothing:antialiased}
+  header{padding:18px 0 12px;border-bottom:2px solid #1A1A1A;margin:0 16px}
+  header h1{font:700 19px/1.1 "Times New Roman",Georgia,serif;margin:0;letter-spacing:.2px;padding:0}
+  header p{margin:4px 0 0;color:#5A5A5A;font-size:12px}
+  main{padding:0 16px 84px}
+  h2{font:600 12px/1 "Segoe UI",Calibri,Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#5A5A5A;margin:0;padding:16px 0 6px}
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:0 0 4px}
+  .list.one{grid-template-columns:1fr}
+  button{font:inherit;color:inherit;background:none;border:0;border-radius:3px;margin:0;padding:6px 6px 6px 0;width:100%;
+    display:flex;align-items:baseline;gap:8px;text-align:left;cursor:pointer}
+  button:hover{background:#F2F2F2}
+  button:focus-visible{outline:2px solid #1A1A1A;outline-offset:1px}
+  button:active{background:#E6E6E6}
+  button i{flex:0 0 34px;font:15px/1.2 "Times New Roman",Georgia,serif;color:#1A1A1A;font-style:normal;padding-left:6px;white-space:nowrap}
+  button i.it{font-style:italic}
+  button i.sc{font-variant:small-caps}
+  button.wide{padding:9px 12px;background:#1A1A1A;color:#fff;justify-content:center;font-weight:600}
+  button.wide:hover{background:#3A3A3A}
+  button.plain{padding:8px 12px;border:1px solid #1A1A1A;justify-content:center}
+  p.note{margin:6px 0 10px;color:#5A5A5A;font-size:12.5px}
+  .status{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;font-size:13px;background:#fff;border-top:1px solid #D9D9D9;min-height:0}
+  .status:empty{display:none}
+  .status.error{background:#1A1A1A;color:#fff;border-top-color:#1A1A1A}
+  .status.ok{border-top:2px solid #1A1A1A}
+  small{display:block;color:#5A5A5A;font-size:12px;padding:14px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>AGLC4 for Word</h1>
+  <p>Assignment styles under the Australian Guide to Legal Citation, 4th edition</p>
+</header>
+<main>
+  <section>
+    <h2>New document</h2>
+    <div class="list one"><button class="wide" data-run="newAssignment">New assignment</button></div>
+  </section>
+
+  <section>
+    <h2>Headings (r 1.12.2)</h2>
+    <div class="list">
+      <button data-run="heading1"><i class="sc">I</i>Level 1</button>
+      <button data-run="heading4"><i class="it">(a)</i>Level 4</button>
+      <button data-run="heading2"><i>A</i>Level 2</button>
+      <button data-run="heading5"><i class="it">(i)</i>Level 5</button>
+      <button data-run="heading3"><i>1</i>Level 3</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Text</h2>
+    <div class="list">
+      <button data-run="title"><i><b>T</b></i>Title</button>
+      <button data-run="body"><i>&para;</i>Body</button>
+      <button data-run="author"><i class="sc">Aa</i>Author</button>
+      <button data-run="quote"><i>&ldquo;</i>Long quotation</button>
+    </div>
+    <p class="note">Long quotation: four lines or more, set without quotation marks (r 1.5.1).</p>
+  </section>
+
+  <section>
+    <h2>Bibliography (r 1.13)</h2>
+    <div class="list">
+      <button data-run="bibTitle"><i class="sc">Bib</i>Title</button>
+      <button data-run="bibEntry"><i>&mdash;</i>Entry</button>
+      <button data-run="bibSection"><i>A</i>Section</button>
+    </div>
+    <p class="note">Sections letter themselves: delete any you don't need and the rest re-letter.</p>
+  </section>
+
+  <section>
+    <h2>Other documents</h2>
+    <div class="list one"><button class="plain" data-run="addStyles">Add AGLC styles to this document</button></div>
+    <small>AGLC4 for Word <span id="version"></span></small>
+  </section>
+</main>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<script src="templates.js"></script>
+<script src="aglc.js"></script>
+</body>
+</html>
